@@ -1,7 +1,15 @@
 "use strict";
 
 const $ = (selector) => document.querySelector(selector);
-const latin1 = new TextDecoder("latin1");
+const latin1 = {
+  decode(bytes) {
+    let out = "";
+    for (let i = 0; i < bytes.length; i += 0x2000) {
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x2000));
+    }
+    return out;
+  },
+};
 
 const formatSize = (bytes) => {
   if (bytes < 1024) return `${bytes} B`;
